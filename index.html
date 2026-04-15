@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Static Datepicker UI</title>
+  <style>
+    /* Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+    /* CSS Variables */
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      --primary-color: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-light: #eff6ff;
+      --hover-bg: #f1f5f9;
+      --border-radius: 1.5rem;
+      --cell-size: 2.5rem;
+      --transition-speed: 0.2s;
+    }
+
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: var(--text-main);
+    }
+
+    /* Datepicker Container */
+    .datepicker-container {
+      padding: 1rem;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Datepicker Card */
+    .datepicker-card {
+      background-color: var(--card-bg);
+      width: 100%;
+      max-width: 380px;
+      padding: 1.5rem;
+      border-radius: var(--border-radius);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05),
+                  0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    }
+
+    /* Header Section */
+    .datepicker-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding: 0 0.5rem;
+    }
+
+    .current-month-year {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      color: var(--text-muted);
+      transition: all var(--transition-speed) ease;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--hover-bg);
+      color: var(--text-main);
+    }
+
+    .nav-btn svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      fill: currentColor;
+    }
+
+    /* Days of the Week */
+    .days-of-week {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .day-name {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Calendar Grid */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.25rem;
+    }
+
+    .date {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: var(--cell-size);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-main);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all var(--transition-speed) ease;
+      position: relative;
+    }
+
+    /* Empty Date Cells */
+    .date.empty {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* Hover State for Normal Dates */
+    .date:not(.empty):not(.selected-date):not(.current-date):hover {
+      background-color: var(--hover-bg);
+      transform: scale(1.1);
+    }
+
+    /* Current Date Stylings */
+    .date.current-date {
+      color: var(--primary-color);
+      font-weight: 600;
+      background-color: var(--primary-light);
+    }
+
+    .date.current-date:hover {
+      background-color: #dbeafe;
+      transform: scale(1.1);
+    }
+
+    /* Selected Date Stylings */
+    .date.selected-date {
+      background-color: var(--primary-color);
+      color: var(--card-bg);
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+    }
+
+    .date.selected-date:hover {
+      background-color: var(--primary-hover);
+      transform: scale(1.1);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 480px) {
+      .datepicker-card {
+        padding: 1.25rem;
+        border-radius: 1.25rem;
+      }
+
+      :root {
+        --cell-size: 2.25rem;
+      }
+      
+      .current-month-year {
+        font-size: 1rem;
+      }
+      
+      .nav-btn {
+        width: 2rem;
+        height: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="datepicker-container">
+    <div class="datepicker-card">
+      
+      <!-- Datepicker Header -->
+      <header class="datepicker-header">
+        <button class="nav-btn prev-btn" aria-label="Previous Month">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"></path>
+          </svg>
+        </button>
+        <h2 class="current-month-year">April 2026</h2>
+        <button class="nav-btn next-btn" aria-label="Next Month">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"></path>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Days of the Week Header -->
+      <div class="days-of-week">
+        <div class="day-name">Sun</div>
+        <div class="day-name">Mon</div>
+        <div class="day-name">Tue</div>
+        <div class="day-name">Wed</div>
+        <div class="day-name">Thu</div>
+        <div class="day-name">Fri</div>
+        <div class="day-name">Sat</div>
+      </div>
+
+      <!-- Calendar Body / Dates -->
+      <div class="calendar-grid">
+        <!-- Empty dates to align the 1st of April 2026 (Starts on a Wednesday) -->
+        <div class="date empty"></div>
+        <div class="date empty"></div>
+        <div class="date empty"></div>
+        
+        <!-- Days 1 to 30 -->
+        <div class="date">1</div>
+        <div class="date">2</div>
+        <div class="date">3</div>
+        <div class="date">4</div>
+        <div class="date">5</div>
+        <div class="date">6</div>
+        <div class="date">7</div>
+        <div class="date">8</div>
+        <div class="date">9</div>
+        <div class="date">10</div>
+        <div class="date">11</div>
+        <div class="date">12</div>
+        <div class="date">13</div>
+        <div class="date">14</div>
+        <div class="date current-date" aria-label="Current Date">15</div> <!-- Highlighted Current Date -->
+        <div class="date">16</div>
+        <div class="date">17</div>
+        <div class="date">18</div>
+        <div class="date">19</div>
+        <div class="date">20</div>
+        <div class="date">21</div>
+        <div class="date">22</div>
+        <div class="date">23</div>
+        <div class="date selected-date" aria-label="Selected Date">24</div> <!-- Highlighted Selected Date -->
+        <div class="date">25</div>
+        <div class="date">26</div>
+        <div class="date">27</div>
+        <div class="date">28</div>
+        <div class="date">29</div>
+        <div class="date">30</div>
+      </div>
+      
+    </div>
+  </main>
+
+</body>
+</html>
